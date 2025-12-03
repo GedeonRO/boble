@@ -1,18 +1,28 @@
+"use client";
+import { useState } from "react";
+import Navbar from "@/components/ui/Navbar";
+import Sidebar from "@/components/ui/Sidebar";
 import Image from "next/image";
 
 export default function Dashboard() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const closeSidebar = () => {
+    setIsSidebarOpen(false);
+  };
+
   return (
-    <div className="justify-center items-center h-screen w-full flex bg-background text-foreground">
-      <div className="flex flex-col items-center gap-8">
-        <Image src="/boble.svg" alt="boble logo" width={54} height={57} />
-        <div className="flex flex-col gap-4 text-center">
-          <h1 className="text-4xl font-medium text-[#F2F2F2]">
-            Welcome to Dashboard
-          </h1>
-          <p className="text-[#9A9A9A] text-lg">
-            Your account has been successfully created!
-          </p>
-        </div>
+    <div className="h-screen w-full flex flex-col bg-[#202020] text-foreground">
+      <Navbar onMenuClick={toggleSidebar} />
+      <div className="flex flex-1 overflow-hidden">
+        <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
+        <main className="flex-1 bg-[#121212] p-4 md:p-6 rounded-tr-xl overflow-y-auto">
+          {/* Main content goes here */}
+        </main>
       </div>
     </div>
   );
