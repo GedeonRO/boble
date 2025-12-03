@@ -25,12 +25,12 @@ export default function Step4() {
             </span>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative">
                 <select
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value)}
-                  className="appearance-none border-2 border-[#2D2D2D] rounded-3xl py-4 pl-6 pr-12 bg-transparent text-white focus:outline-none focus:border-[#0C8CE9] cursor-pointer"
+                  className="appearance-none w-full border-2 border-[#2D2D2D] rounded-3xl py-4 pl-6 pr-12 bg-transparent text-white focus:outline-none focus:border-[#0C8CE9] cursor-pointer"
                 >
                   <option value="+1" className="bg-[#121212]">
                     US (+1)

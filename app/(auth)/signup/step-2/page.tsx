@@ -74,7 +74,7 @@ function Step2Content() {
             </span>
           </div>
 
-          <div className="flex gap-5 justify-center">
+          <div className="flex flex-wrap gap-5 justify-center">
             {otp.map((digit, index) => (
               <input
                 key={index}

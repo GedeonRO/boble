@@ -12,7 +12,7 @@ export default function Step5() {
     marketplace && marketplace !== "" && (marketplace !== "other" || otherMarketplace.trim().length > 0);
 
   return (
-    <div className="justify-center items-center h-screen w-full flex bg-background text-foreground">
+    <div className="justify-center py-5 items-center h-screen w-full flex bg-background text-foreground">
       <div className="flex flex-col items-center h-full w-full max-w-[498px] p-4 justify-center gap-[60px]">
         <Image src="/boble.svg" alt="boble logo" width={54} height={57} />
         <div className="flex flex-col w-full gap-8">
