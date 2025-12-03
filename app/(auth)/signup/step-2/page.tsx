@@ -2,10 +2,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef, KeyboardEvent, ChangeEvent, useEffect } from "react";
+import { useState, useRef, KeyboardEvent, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
-export default function Step2() {
+function Step2Content() {
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const searchParams = useSearchParams();
@@ -98,5 +98,20 @@ export default function Step2() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Step2() {
+  return (
+    <Suspense fallback={
+      <div className="justify-center items-center h-screen w-full flex bg-background text-foreground">
+        <div className="flex flex-col items-center h-full w-full max-w-[498px] p-4 justify-center gap-[60px]">
+          <Image src="/boble.svg" alt="boble logo" width={54} height={57} />
+          <div className="text-[#9A9A9A]">Loading...</div>
+        </div>
+      </div>
+    }>
+      <Step2Content />
+    </Suspense>
   );
 }
