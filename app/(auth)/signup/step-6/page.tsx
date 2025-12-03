@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow, ArrowRight } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -24,17 +25,24 @@ export default function Step6() {
             </span>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="yourhandle"
-                value={handle}
-                onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/\s/g, ""))}
-                className="w-full border-2 border-[#2D2D2D] rounded-3xl py-4 pl-6 pr-32 placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#0C8CE9] bg-transparent text-white"
-              />
-              <span className="absolute right-6 top-1/2 -translate-y-1/2 text-[#656565] pointer-events-none">
-                .boble.io
-              </span>
+            <div className="relative flex justify-center items-center">
+              <div className="w-full border-2 border-[#2D2D2D] rounded-3xl py-4 px-6 flex items-center justify-center gap-1 focus-within:border-[#0C8CE9] transition-colors">
+                <input
+                  type="text"
+                  placeholder="yourbusinessname"
+                  value={handle}
+                  onChange={(e) =>
+                    setHandle(e.target.value.toLowerCase().replace(/\s/g, ""))
+                  }
+                  className="bg-transparent text-white placeholder:text-[#9A9A9A] focus:outline-none text-center min-w-0 max-w-full"
+                  style={{
+                    width: handle ? `${Math.max(handle.length * 0.65, 1)}em` : "10em"
+                  }}
+                />
+                <span className="text-[#656565] whitespace-nowrap shrink-0">
+                  .boble.io
+                </span>
+              </div>
             </div>
             <Link href="/dashboard" className="w-full">
               <button
@@ -46,6 +54,9 @@ export default function Step6() {
                 }`}
               >
                 Reserve now
+                {isEnabled && (
+                  <ArrowRight className="inline-block ml-2" size={16} />
+                )}
               </button>
             </Link>
           </div>
