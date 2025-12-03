@@ -17,7 +17,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
         </button>
         <Image src="/Logo - Default.svg" alt="" width={86} height={24} />
       </div>
-      <div className="bg-[#2D2D2D] h-10 w-full max-w-xl gap-2 rounded-lg px-3 py-2.5 md:flex items-center hidden">
+      <div className="bg-[#2D2D2D] h-10 w-full max-w-sm xl:max-w-xl gap-2 rounded-lg px-3 py-2.5 lg:flex items-center hidden">
         <Image src="/search.svg" alt="search" width={16} height={16} />
         <input
           type="text"
@@ -42,7 +42,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
         </div>
         <div className="cursor-pointer flex items-center justify-center bg-[#2D2D2D] hover:bg-[#2D2D2D]/75 py-2 px-2 md:px-3 rounded-lg gap-2">
           <Image src="/Profile Image.svg" alt="avatar" width={20} height={20} />
-          <span className="hidden lg:inline">John Harris</span>
+          <span className="hidden md:inline">John Harris</span>
         </div>
       </div>
     </nav>
